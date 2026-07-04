@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="logo.jpeg">
+
+<title>Sistema de Ventas</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5d12d9">
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+html,
+body{
+    width:100%;
+    overflow-x:hidden;
+}
+
+body{
+    background:#2b0b73;
+    min-height:100vh;
+    display:flex;
+    color:#222;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar{
+
+    width:230px;
+    min-width:230px;
+
+    background:
+    linear-gradient(
+    180deg,
+    #210457,
+    #32007d
+    );
+
+    color:white;
+
+    padding:20px 15px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+
+    overflow:hidden;
+}
+
+.logo{
+    text-align:center;
+}
+
+.logo i{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.logo h1{
+    font-size:26px;
+    font-weight:700;
+}
+
+.logo p{
+    margin-top:6px;
+    opacity:.8;
+    font-size:13px;
+}
+
+/* =========================
+   MENU
+========================= */
+
+.menu{
+    margin-top:28px;
+}
+
+.menu button{
+
+    width:100%;
+
+    border:none;
+    background:none;
+
+    color:white;
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:13px;
+
+    border-radius:14px;
+
+    margin-bottom:12px;
+
+    font-size:14px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    overflow:hidden;
+}
+
+.menu button:hover,
+.menu button.active{
+
+    background:
+    linear-gradient(
+    90deg,
+    #9b50ff,
+    #cb70ff
+    );
+
+    transform:translateX(3px);
+}
+
+/* =========================
+   SUMMARY
+========================= */
+
+.summary{
+
+    background:white;
+
+    color:#250663;
+
+    border-radius:18px;
+
+    padding:18px;
+
+    overflow:hidden;
+}
+
+.summary h3{
+
+    font-size:17px;
+
+    margin-bottom:15px;
+}
+
+.summary p{
+
+    font-size:13px;
+
+    color:#666;
+}
+
+.summary .money{
+
+    color:#7b22ff;
+
+    font-size:21px;
+
+    font-weight:700;
+
+    margin-top:5px;
+
+    word-break:break-word;
+}
+
+.summary hr{
+
+    margin:15px 0;
+
+    border:none;
+
+    height:1px;
+
+    background:#ddd;
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.main{
+
+    flex:1;
+
+    padding:14px;
+
+    overflow-x:hidden;
+}
+
+.container{
+
+    width:100%;
+
+    max-width:100%;
+
+    background:#f6f4ff;
+
+    border-radius:24px;
+
+    padding:20px;
+
+    overflow:hidden;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    margin-bottom:24px;
+
+    flex-wrap:wrap;
+}
+
+.top h1{
+
+    color:#32007d;
+
+    font-size:32px;
+
+    font-weight:700;
+
+    word-break:break-word;
+}
+
+.top p{
+
+    color:#666;
+
+    margin-top:5px;
+
+    font-size:14px;
+}
+
+.date{
+
+    background:white;
+
+    padding:12px 18px;
+
+    border-radius:14px;
+
+    color:#6517d8;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    box-shadow:
+    0 4px 12px rgba(0,0,0,.08);
+
+    white-space:nowrap;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(420px,1fr));
+
+    gap:22px;
+
+    align-items:start;
+
+    width:100%;
+}
+
+.card{
+
+    background:white;
+
+    border-radius:22px;
+
+    padding:20px;
+
+    width:100%;
+
+    min-width:0;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 5px 16px rgba(
+    0,0,0,.06
+    );
+}
+
+.card-head{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+}
+
+.icon{
+
+    width:62px;
+    height:62px;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(
+    180deg,
+    #b15eff,
+    #6200db
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+
+    font-size:23px;
+
+    flex-shrink:0;
+}
+
+.card-head h2{
+
+    color:#6517d8;
+
+    font-size:20px;
+
+    font-weight:700;
+
+    word-break:break-word;
+}
+
+.card-head p{
+
+    color:#777;
+
+    font-size:13px;
+
+    margin-top:4px;
+}
+
+.line{
+
+    height:2px;
+
+    background:#eee;
+
+    margin:18px 0;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.form{
+
+    display:grid;
+
+    grid-template-columns:
+    minmax(0,2fr)
+    minmax(90px,1fr)
+    minmax(90px,1fr)
+    auto;
+
+    gap:10px;
+
+    width:100%;
+}
+
+.form input{
+
+    width:100%;
+
+    min-width:0;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    border:1px solid #ddd;
+
+    outline:none;
+
+    font-size:13px;
+
+    transition:.3s;
+}
+
+.form input:focus{
+
+    border-color:#8b3eff;
+
+    box-shadow:
+    0 0 0 3px rgba(
+    139,62,255,.15
+    );
+}
+
+.form button{
+
+    border:none;
+
+    background:
+    linear-gradient(
+    90deg,
+    #8e3eff,
+    #7000ff
+    );
+
+    color:white;
+
+    border-radius:12px;
+
+    padding:12px 14px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-size:14px;
+
+    min-width:50px;
+}
+
+.form button:hover{
+
+    transform:scale(1.03);
+}
+
+/* =========================
+   TABLES
+========================= */
+
+.table-container{
+
+    width:100%;
+
+    overflow-x:auto;
+
+    margin-top:18px;
+}
+
+table{
+
+    width:100%;
+
+    min-width:500px;
+
+    border-collapse:collapse;
+}
+
+table th{
+
+    background:#f3ebff;
+
+    color:#6517d8;
+
+    padding:12px;
+
+    text-align:left;
+
+    font-size:12px;
+
+    font-weight:700;
+}
+
+table td{
+
+    padding:12px;
+
+    font-size:12px;
+
+    border-bottom:1px solid #eee;
+
+    word-break:break-word;
+}
+
+table tr:hover{
+
+    background:#faf8ff;
+}
+
+/* =========================
+   DELETE BUTTON
+========================= */
+
+.delete{
+
+    border:none;
+
+    background:#ffeaea;
+
+    color:red;
+
+    padding:8px 10px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.delete:hover{
+
+    background:#ffd4d4;
+}
+
+/* =========================
+   TOTAL BOX
+========================= */
+
+.total-box{
+
+    margin-top:18px;
+
+    background:#f3ebff;
+
+    border-radius:16px;
+
+    padding:16px 18px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:10px;
+
+    flex-wrap:wrap;
+}
+
+.total-box h3{
+
+    color:#6517d8;
+
+    font-size:15px;
+}
+
+.total-box h1{
+
+    color:#6517d8;
+
+    font-size:24px;
+
+    word-break:break-word;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+
+    margin-top:22px;
+
+    background:
+    linear-gradient(
+    90deg,
+    #5d12d9,
+    #9445ff
+    );
+
+    border-radius:22px;
+
+    padding:20px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+    color:white;
+
+    overflow:hidden;
+}
+
+.footer-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+    flex-wrap:wrap;
+}
+
+.footer-icon{
+
+    width:65px;
+    height:65px;
+
+    border-radius:50%;
+
+    background:white;
+
+    color:#5d12d9;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:25px;
+
+    flex-shrink:0;
+}
+
+.footer h1{
+
+    font-size:32px;
+
+    font-weight:700;
+
+    word-break:break-word;
+}
+
+/* =========================
+   LAPTOP
+========================= */
+
+@media(max-width:1200px){
+
+.cards{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media(max-width:900px){
+
+body{
+
+flex-direction:column;
+
+overflow-x:hidden;
+overflow-y:auto;
+
+}
+
+.sidebar{
+
+width:100%;
+min-width:100%;
+}
+
+.main{
+
+width:100%;
+}
+
+.container{
+
+border-radius:20px;
+}
+
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:700px){
+
+.top{
+
+flex-direction:column;
+
+align-items:flex-start;
+}
+
+.top h1{
+
+font-size:26px;
+}
+
+.form{
+
+grid-template-columns:1fr;
+}
+
+.total-box{
+
+flex-direction:column;
+
+text-align:center;
+}
+
+.footer{
+
+flex-direction:column;
+
+text-align:center;
+}
+
+.footer h1{
+
+font-size:27px;
+}
+
+.cards{
+
+grid-template-columns:1fr;
+}
+
+.card{
+
+padding:16px;
+}
+
+table{
+
+min-width:450px;
+}
+
+}
+
+</style>
+</head><body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div>
+
+        <div class="logo">
+            <i class="fa-solid fa-store"></i>
+            <h1>Mi Negocio</h1>
+            <p>Registro de Ventas</p>
+        </div>
+
+        <div class="menu">
+
+            <button class="active">
+                <i class="fa-solid fa-house"></i>
+                Resumen
+            </button>
+
+            <button onclick="window.location.href='inversion.html'">
+                <i class="fa-solid fa-coins"></i>
+                Comidas y Frescos
+            </button>
+
+            <button>
+                <i class="fa-solid fa-mug-hot"></i>
+                Pan y Café
+            </button>
+
+            <button onclick="window.location.href='historial.html'">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Historial
+            </button>
+
+            <button>
+                <i class="fa-solid fa-gear"></i>
+                Configuración
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="summary">
+
+        <h3>
+            <i class="fa-solid fa-chart-line"></i>
+            Resumen General
+        </h3>
+
+        <p>Total Comidas y Frescos</p>
+        <div class="money" id="foodSummary">C$ 0.00</div>
+
+        <br>
+
+        <p>Total Pan y Café</p>
+        <div class="money" id="coffeeSummary">C$ 0.00</div>
+
+        <hr>
+
+        <p><strong>Total General</strong></p>
+        <div class="money" id="generalSummary">C$ 0.00</div>
+
+    </div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+    <div class="container">
+
+        <!-- HEADER -->
+
+        <div class="top">
+
+            <div>
+                <h1>Registro de Ventas</h1>
+                <p>Lleva el control de tus ventas diarias</p>
+            </div>
+
+            <!-- CALENDARIO REAL -->
+            <div class="date">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span id="fechaTexto"></span>
+            </div>
+
+        </div>
+
+        <!-- CARDS -->
+
+        <div class="cards">
+
+            <!-- COMIDAS -->
+
+            <div class="card">
+
+                <div class="card-head">
+
+                    <div class="icon">
+                        <i class="fa-solid fa-burger"></i>
+                    </div>
+
+                    <div>
+                        <h2>Comidas y Frescos</h2>
+                        <p>Registra las ventas de comidas y frescos</p>
+                    </div>
+
+                </div>
+
+                <div class="line"></div>
+
+                <div class="form">
+
+                    <input type="text" id="foodName" placeholder="Producto">
+                    <input type="number" id="foodPrice" placeholder="Precio">
+                    <input type="number" id="foodQty" placeholder="Cantidad">
+
+                    <button onclick="addFood()">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Precio</th>
+                                <th>Cantidad</th>
+                                <th>Total</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="foodTable"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="total-box">
+
+                    <h3>Total Comidas y Frescos</h3>
+                    <h1 id="foodTotal">C$ 0.00</h1>
+
+                </div>
+
+            </div>
+
+            <!-- CAFÉ -->
+
+            <div class="card">
+
+                <div class="card-head">
+
+                    <div class="icon">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </div>
+
+                    <div>
+                        <h2>Pan y Café</h2>
+                        <p>Registra las ventas de pan y café</p>
+                    </div>
+
+                </div>
+
+                <div class="line"></div>
+
+                <div class="form">
+
+                    <input type="text" id="coffeeName" placeholder="Producto">
+                    <input type="number" id="coffeePrice" placeholder="Precio">
+                    <input type="number" id="coffeeQty" placeholder="Cantidad">
+
+                    <button onclick="addCoffee()">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Precio</th>
+                                <th>Cantidad</th>
+                                <th>Total</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="coffeeTable"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="total-box">
+
+                    <h3>Total Pan y Café</h3>
+                    <h1 id="coffeeTotal">C$ 0.00</h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <div class="footer">
+
+            <div class="footer-left">
+
+                <div class="footer-icon">
+                    <i class="fa-solid fa-sack-dollar"></i>
+                </div>
+
+                <div>
+                    <h2>Total General de Ventas</h2>
+                    <p>Suma de todas las ventas del día</p>
+                </div>
+
+            </div>
+
+            <h1 id="generalTotal">C$ 0.00</h1>
+
+        </div>
+
+    </div>
+
+</div>
+<script>
+
+/* =========================
+   FECHA HEADER (SEGURA)
+========================= */
+
+function actualizarFechaHeader(){
+
+    const el = document.getElementById("fecha");
+
+    if(!el) return;
+
+    const fecha = new Date();
+
+    el.innerHTML =
+    '<i class="fa-solid fa-calendar-days"></i> ' +
+    fecha.toLocaleDateString('es-NI',{
+        weekday:'long',
+        day:'numeric',
+        month:'long',
+        year:'numeric'
+    });
+}
+
+actualizarFechaHeader();
+
+
+/* =========================
+   STORAGE
+========================= */
+
+let foodSales = JSON.parse(localStorage.getItem("foodSales")) || [];
+let coffeeSales = JSON.parse(localStorage.getItem("coffeeSales")) || [];
+
+
+/* =========================
+   HISTORIAL (CON FECHA REAL POR VENTA)
+========================= */
+
+function saveHistory(type, name, price, qty, total){
+
+    let history = JSON.parse(localStorage.getItem("salesHistory")) || [];
+
+    history.unshift({
+
+        type,
+        name,
+        price,
+        qty,
+        total,
+
+        date: new Date().toLocaleString("es-NI", {
+            weekday: "long",
+            day: "2-digit",
+            month: "long",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+        })
+
+    });
+
+    localStorage.setItem("salesHistory", JSON.stringify(history));
+}
+
+
+/* =========================
+   COMIDAS
+========================= */
+
+function addFood(){
+
+    let name = document.getElementById("foodName").value;
+    let price = parseFloat(document.getElementById("foodPrice").value);
+    let qty = parseInt(document.getElementById("foodQty").value);
+
+    if(!name || isNaN(price) || isNaN(qty)){
+        alert("Completa todos los campos");
+        return;
+    }
+
+    foodSales.push({ name, price, qty });
+
+    localStorage.setItem("foodSales", JSON.stringify(foodSales));
+
+    saveHistory("Comidas y Frescos", name, price, qty, price * qty);
+
+    renderFood();
+
+    document.getElementById("foodName").value = "";
+    document.getElementById("foodPrice").value = "";
+    document.getElementById("foodQty").value = "";
+}
+
+
+/* =========================
+   RENDER COMIDAS
+========================= */
+
+function renderFood(){
+
+    let table = document.getElementById("foodTable");
+    if(!table) return;
+
+    table.innerHTML = "";
+
+    let total = 0;
+
+    foodSales.forEach((sale, index) => {
+
+        let subtotal = sale.price * sale.qty;
+        total += subtotal;
+
+        table.innerHTML += `
+        <tr>
+            <td>${sale.name}</td>
+            <td>C$ ${sale.price.toFixed(2)}</td>
+            <td>${sale.qty}</td>
+            <td>C$ ${subtotal.toFixed(2)}</td>
+            <td>
+                <button class="delete" onclick="deleteFood(${index})">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </td>
+        </tr>`;
+    });
+
+    document.getElementById("foodTotal").innerText = "C$ " + total.toFixed(2);
+    document.getElementById("foodSummary").innerText = "C$ " + total.toFixed(2);
+
+    updateGeneral();
+}
+
+
+/* =========================
+   DELETE FOOD
+========================= */
+
+function deleteFood(index){
+    foodSales.splice(index,1);
+    localStorage.setItem("foodSales", JSON.stringify(foodSales));
+    renderFood();
+}
+
+
+/* =========================
+   CAFÉ
+========================= */
+
+function addCoffee(){
+
+    let name = document.getElementById("coffeeName").value;
+    let price = parseFloat(document.getElementById("coffeePrice").value);
+    let qty = parseInt(document.getElementById("coffeeQty").value);
+
+    if(!name || isNaN(price) || isNaN(qty)){
+        alert("Completa todos los campos");
+        return;
+    }
+
+    coffeeSales.push({ name, price, qty });
+
+    localStorage.setItem("coffeeSales", JSON.stringify(coffeeSales));
+
+    saveHistory("Pan y Café", name, price, qty, price * qty);
+
+    renderCoffee();
+
+    document.getElementById("coffeeName").value = "";
+    document.getElementById("coffeePrice").value = "";
+    document.getElementById("coffeeQty").value = "";
+}
+
+
+/* =========================
+   RENDER CAFÉ
+========================= */
+
+function renderCoffee(){
+
+    let table = document.getElementById("coffeeTable");
+    if(!table) return;
+
+    table.innerHTML = "";
+
+    let total = 0;
+
+    coffeeSales.forEach((sale, index) => {
+
+        let subtotal = sale.price * sale.qty;
+        total += subtotal;
+
+        table.innerHTML += `
+        <tr>
+            <td>${sale.name}</td>
+            <td>C$ ${sale.price.toFixed(2)}</td>
+            <td>${sale.qty}</td>
+            <td>C$ ${subtotal.toFixed(2)}</td>
+            <td>
+                <button class="delete" onclick="deleteCoffee(${index})">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </td>
+        </tr>`;
+    });
+
+    document.getElementById("coffeeTotal").innerText = "C$ " + total.toFixed(2);
+    document.getElementById("coffeeSummary").innerText = "C$ " + total.toFixed(2);
+
+    updateGeneral();
+}
+
+
+/* =========================
+   DELETE CAFÉ
+========================= */
+
+function deleteCoffee(index){
+    coffeeSales.splice(index,1);
+    localStorage.setItem("coffeeSales", JSON.stringify(coffeeSales));
+    renderCoffee();
+}
+
+
+/* =========================
+   TOTAL GENERAL
+========================= */
+
+function updateGeneral(){
+
+    let foodTotal = foodSales.reduce((a, b) => a + (b.price * b.qty), 0);
+    let coffeeTotal = coffeeSales.reduce((a, b) => a + (b.price * b.qty), 0);
+
+    let total = foodTotal + coffeeTotal;
+
+    document.getElementById("generalTotal").innerText = "C$ " + total.toFixed(2);
+    document.getElementById("generalSummary").innerText = "C$ " + total.toFixed(2);
+}
+
+
+/* =========================
+   INICIAR
+========================= */
+
+renderFood();
+renderCoffee();
+updateGeneral();
+
+
+/* =========================
+   INSTALAR COMO APP (PWA)
+========================= */
+
+/* 1. REGISTRAR SERVICE WORKER */
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+}
+
+
+/* 2. BOTÓN AUTOMÁTICO "INSTALAR APP" */
+let deferredPrompt;
+
+window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "📲 Instalar App";
+    btn.id = "installBtn";
+
+    btn.style.position = "fixed";
+    btn.style.bottom = "80px";
+    btn.style.right = "20px";
+    btn.style.padding = "14px 18px";
+    btn.style.borderRadius = "50px";
+    btn.style.border = "none";
+    btn.style.cursor = "pointer";
+    btn.style.background = "linear-gradient(135deg,#00c6ff,#7b2ff7)";
+    btn.style.color = "white";
+    btn.style.fontWeight = "600";
+    btn.style.boxShadow = "0 10px 25px rgba(0,0,0,.3)";
+    btn.style.zIndex = "999";
+
+    btn.onclick = async () => {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+
+        if (choice.outcome === "accepted") {
+            btn.remove();
+        }
+    };
+
+    document.body.appendChild(btn);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventario</title>
+<link rel="icon" href="logo.jpeg">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+body{
+    margin:0;
+    font-family:'Inter', sans-serif;
+    background: radial-gradient(circle at top, #2a0a5a, #0b001a);
+    color:white;
+}
+
+/* CONTENEDOR */
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:25px;
+}
+
+/* TÍTULO */
+h1{
+    text-align:center;
+    font-weight:700;
+    margin-bottom:25px;
+    letter-spacing:1px;
+}
+
+/* DASHBOARD */
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.box{
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(12px);
+    border:1px solid rgba(255,255,255,0.1);
+    padding:18px;
+    border-radius:16px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+.box:hover{
+    transform: translateY(-4px);
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+/* CARD */
+.card{
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border:1px solid rgba(255,255,255,0.1);
+    padding:18px;
+    border-radius:16px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* INPUTS */
+input{
+    width:100%;
+    padding:12px;
+    margin:6px 0;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    background: rgba(255,255,255,0.08);
+    color:white;
+}
+
+input::placeholder{
+    color:#ccc;
+}
+
+/* BOTÓN */
+button{
+    width:100%;
+    padding:12px;
+    background: linear-gradient(135deg, #8a2cff, #b45cff);
+    border:none;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    margin-top:5px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform: scale(1.03);
+    box-shadow:0 0 15px rgba(160,80,255,0.5);
+}
+
+/* LISTA */
+.list{
+    margin-top:10px;
+}
+
+.item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background: rgba(255,255,255,0.06);
+    padding:10px;
+    border-radius:10px;
+    margin-top:8px;
+    font-size:14px;
+}
+
+/* DELETE */
+.delete{
+    background:#ff3b3b;
+    border:none;
+    color:white;
+    padding:5px 8px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* COLORES */
+.green{color:#00ffb0;}
+.red{color:#ff5c5c;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .grid{
+        grid-template-columns:1fr;
+    }
+    .dashboard{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📊 Dashboard de Negocio</h1>
+
+<!-- RESUMEN -->
+<div class="dashboard">
+
+    <div class="box">
+        <h3>💰 Inversión</h3>
+        <h2 id="totalInv">C$0</h2>
+    </div>
+
+    <div class="box">
+        <h3>💸 Ventas</h3>
+        <h2 id="totalSales">C$0</h2>
+    </div>
+
+    <div class="box">
+        <h3>📈 Ganancia</h3>
+        <h2 id="profit">C$0</h2>
+    </div>
+
+</div>
+
+<!-- FORMULARIOS -->
+<div class="grid">
+
+    <!-- INVERSIÓN -->
+    <div class="card">
+        <h3>💰 Inversión</h3>
+        <input id="invName" placeholder="Ingrediente o gasto">
+        <input id="invCost" type="number" placeholder="Costo">
+        <button onclick="addInvestment()">Agregar inversión</button>
+        <div class="list" id="invList"></div>
+    </div>
+
+    <!-- VENTAS -->
+    <div class="card">
+        <h3>💸 Ventas</h3>
+        <input id="saleName" placeholder="Producto vendido">
+        <input id="saleAmount" type="number" placeholder="Monto">
+        <button onclick="addSale()">Agregar venta</button>
+        <div class="list" id="saleList"></div>
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+/* DATA */
+let investments = JSON.parse(localStorage.getItem("investments")) || [];
+let sales = JSON.parse(localStorage.getItem("sales")) || [];
+
+/* SAVE */
+function save(){
+    localStorage.setItem("investments", JSON.stringify(investments));
+    localStorage.setItem("sales", JSON.stringify(sales));
+}
+
+/* ADD INVESTMENT */
+function addInvestment(){
+
+    let name = invName.value;
+    let cost = parseFloat(invCost.value);
+
+    if(!name || isNaN(cost)) return alert("Completa los datos");
+
+    investments.push({name, cost});
+    save();
+
+    invName.value="";
+    invCost.value="";
+
+    render();
+}
+
+/* ADD SALE */
+function addSale(){
+
+    let name = saleName.value;
+    let amount = parseFloat(saleAmount.value);
+
+    if(!name || isNaN(amount)) return alert("Completa los datos");
+
+    sales.push({name, amount});
+    save();
+
+    saleName.value="";
+    saleAmount.value="";
+
+    render();
+}
+
+/* DELETE */
+function deleteInv(i){
+    investments.splice(i,1);
+    save();
+    render();
+}
+
+function deleteSale(i){
+    sales.splice(i,1);
+    save();
+    render();
+}
+
+/* RENDER */
+function render(){
+
+    invList.innerHTML="";
+    investments.forEach((x,i)=>{
+        invList.innerHTML += `
+        <div class="item">
+            <span>${x.name} - C$${x.cost}</span>
+            <button class="delete" onclick="deleteInv(${i})">X</button>
+        </div>`;
+    });
+
+    saleList.innerHTML="";
+    sales.forEach((x,i)=>{
+        saleList.innerHTML += `
+        <div class="item">
+            <span>${x.name} - C$${x.amount}</span>
+            <button class="delete" onclick="deleteSale(${i})">X</button>
+        </div>`;
+    });
+
+    let totalInv = investments.reduce((a,b)=>a+b.cost,0);
+    let totalSales = sales.reduce((a,b)=>a+b.amount,0);
+    let profit = totalSales - totalInv;
+
+    totalInvEl.innerText = "C$" + totalInv.toFixed(2);
+    totalSalesEl.innerText = "C$" + totalSales.toFixed(2);
+    profitEl.innerText = "C$" + profit.toFixed(2);
+
+    profitEl.className = profit >= 0 ? "green" : "red";
+}
+
+/* INIT */
+render();
+
+</script>
+
+</body>
+</html>
