@@ -789,7 +789,7 @@ min-width:450px;
                 Historial
             </button>
 
-            <button>
+            <button onclick="window.location.href='configuracion.html'">
                 <i class="fa-solid fa-gear"></i>
                 Configuración
             </button>
@@ -797,6 +797,8 @@ min-width:450px;
         </div>
 
     </div>
+
+    <!-- RESUMEN -->
 
     <div class="summary">
 
@@ -834,14 +836,77 @@ min-width:450px;
 
             <div>
                 <h1>Registro de Ventas</h1>
-                <p>Lleva el control de tus ventas diarias</p>
+                <p>
+                    Lleva el control de tus ventas diarias
+                </p>
             </div>
 
-            <!-- CALENDARIO REAL -->
+            <!-- FECHA -->
+
             <div class="date">
+
                 <i class="fa-solid fa-calendar-days"></i>
+
                 <span id="fechaTexto"></span>
+
             </div>
+
+        </div>
+
+        <!-- FILTRO DE FECHA -->
+
+        <div style="
+        display:flex;
+        gap:10px;
+        align-items:center;
+        margin-bottom:20px;
+        flex-wrap:wrap;
+        ">
+
+            <input
+            type="date"
+            id="filterDate"
+            style="
+            padding:12px;
+            border:none;
+            border-radius:12px;
+            background:white;
+            color:#333;
+            ">
+
+            <button
+            onclick="filterSales()"
+            style="
+            border:none;
+            padding:12px 18px;
+            border-radius:12px;
+            background:linear-gradient(90deg,#8e3eff,#7000ff);
+            color:white;
+            cursor:pointer;
+            font-weight:600;
+            ">
+
+                <i class="fa-solid fa-filter"></i>
+                Filtrar
+
+            </button>
+
+            <button
+            onclick="showToday()"
+            style="
+            border:none;
+            padding:12px 18px;
+            border-radius:12px;
+            background:white;
+            cursor:pointer;
+            font-weight:600;
+            color:#6517d8;
+            ">
+
+                <i class="fa-solid fa-calendar-day"></i>
+                Hoy
+
+            </button>
 
         </div>
 
@@ -860,38 +925,66 @@ min-width:450px;
                     </div>
 
                     <div>
-                        <h2>Comidas y Frescos</h2>
-                        <p>Registra las ventas de comidas y frescos</p>
+
+                        <h2>
+                            Comidas y Frescos
+                        </h2>
+
+                        <p>
+                            Registra las ventas de comidas y frescos
+                        </p>
+
                     </div>
 
                 </div>
 
                 <div class="line"></div>
 
+                <!-- FORM -->
+
                 <div class="form">
 
-                    <input type="text" id="foodName" placeholder="Producto">
-                    <input type="number" id="foodPrice" placeholder="Precio">
-                    <input type="number" id="foodQty" placeholder="Cantidad">
+                    <input
+                    type="text"
+                    id="foodName"
+                    placeholder="Producto">
+
+                    <input
+                    type="number"
+                    id="foodPrice"
+                    placeholder="Precio">
+
+                    <input
+                    type="number"
+                    id="foodQty"
+                    placeholder="Cantidad">
 
                     <button onclick="addFood()">
+
                         <i class="fa-solid fa-plus"></i>
+
                     </button>
 
                 </div>
+
+                <!-- TABLA -->
 
                 <div class="table-container">
 
                     <table>
 
                         <thead>
+
                             <tr>
+
                                 <th>Producto</th>
                                 <th>Precio</th>
                                 <th>Cantidad</th>
                                 <th>Total</th>
                                 <th></th>
+
                             </tr>
+
                         </thead>
 
                         <tbody id="foodTable"></tbody>
@@ -900,10 +993,17 @@ min-width:450px;
 
                 </div>
 
+                <!-- TOTAL -->
+
                 <div class="total-box">
 
-                    <h3>Total Comidas y Frescos</h3>
-                    <h1 id="foodTotal">C$ 0.00</h1>
+                    <h3>
+                        Total Comidas y Frescos
+                    </h3>
+
+                    <h1 id="foodTotal">
+                        C$ 0.00
+                    </h1>
 
                 </div>
 
@@ -920,38 +1020,66 @@ min-width:450px;
                     </div>
 
                     <div>
-                        <h2>Pan y Café</h2>
-                        <p>Registra las ventas de pan y café</p>
+
+                        <h2>
+                            Pan y Café
+                        </h2>
+
+                        <p>
+                            Registra las ventas de pan y café
+                        </p>
+
                     </div>
 
                 </div>
 
                 <div class="line"></div>
 
+                <!-- FORM -->
+
                 <div class="form">
 
-                    <input type="text" id="coffeeName" placeholder="Producto">
-                    <input type="number" id="coffeePrice" placeholder="Precio">
-                    <input type="number" id="coffeeQty" placeholder="Cantidad">
+                    <input
+                    type="text"
+                    id="coffeeName"
+                    placeholder="Producto">
+
+                    <input
+                    type="number"
+                    id="coffeePrice"
+                    placeholder="Precio">
+
+                    <input
+                    type="number"
+                    id="coffeeQty"
+                    placeholder="Cantidad">
 
                     <button onclick="addCoffee()">
+
                         <i class="fa-solid fa-plus"></i>
+
                     </button>
 
                 </div>
+
+                <!-- TABLA -->
 
                 <div class="table-container">
 
                     <table>
 
                         <thead>
+
                             <tr>
+
                                 <th>Producto</th>
                                 <th>Precio</th>
                                 <th>Cantidad</th>
                                 <th>Total</th>
                                 <th></th>
+
                             </tr>
+
                         </thead>
 
                         <tbody id="coffeeTable"></tbody>
@@ -960,10 +1088,17 @@ min-width:450px;
 
                 </div>
 
+                <!-- TOTAL -->
+
                 <div class="total-box">
 
-                    <h3>Total Pan y Café</h3>
-                    <h1 id="coffeeTotal">C$ 0.00</h1>
+                    <h3>
+                        Total Pan y Café
+                    </h3>
+
+                    <h1 id="coffeeTotal">
+                        C$ 0.00
+                    </h1>
 
                 </div>
 
@@ -978,44 +1113,62 @@ min-width:450px;
             <div class="footer-left">
 
                 <div class="footer-icon">
+
                     <i class="fa-solid fa-sack-dollar"></i>
+
                 </div>
 
                 <div>
-                    <h2>Total General de Ventas</h2>
-                    <p>Suma de todas las ventas del día</p>
+
+                    <h2>
+                        Total General de Ventas
+                    </h2>
+
+                    <p>
+                        Suma de todas las ventas del día
+                    </p>
+
                 </div>
 
             </div>
 
-            <h1 id="generalTotal">C$ 0.00</h1>
+            <h1 id="generalTotal">
+
+                C$ 0.00
+
+            </h1>
 
         </div>
 
     </div>
 
 </div>
-<script>
+
+</body><script>
 
 /* =========================
-   FECHA HEADER (SEGURA)
+   FECHA HEADER
 ========================= */
 
 function actualizarFechaHeader(){
 
-    const el = document.getElementById("fecha");
+    const el =
+    document.getElementById(
+    "fechaTexto"
+    );
 
     if(!el) return;
 
     const fecha = new Date();
 
     el.innerHTML =
-    '<i class="fa-solid fa-calendar-days"></i> ' +
-    fecha.toLocaleDateString('es-NI',{
-        weekday:'long',
-        day:'numeric',
-        month:'long',
-        year:'numeric'
+    fecha.toLocaleDateString(
+    "es-NI",
+    {
+        weekday:"long",
+        day:"numeric",
+        month:"long",
+        year:"numeric"
     });
 }
 
@@ -1023,22 +1176,136 @@ actualizarFechaHeader();
 
 
 /* =========================
-   STORAGE
+   FECHA ACTUAL
 ========================= */
 
-let foodSales = JSON.parse(localStorage.getItem("foodSales")) || [];
-let coffeeSales = JSON.parse(localStorage.getItem("coffeeSales")) || [];
+function getToday(){
+
+    const d = new Date();
+
+    return d.getFullYear() + "-" +
+    String(d.getMonth()+1)
+    .padStart(2,"0") + "-" +
+    String(d.getDate())
+    .padStart(2,"0");
+}
+
+let currentDate = getToday();
 
 
 /* =========================
-   HISTORIAL (CON FECHA REAL POR VENTA)
+   STORAGE GENERAL
 ========================= */
 
-function saveHistory(type, name, price, qty, total){
+let allSales =
+JSON.parse(
+localStorage.getItem(
+"dailySales"
+)
+) || {};
 
-    let history = JSON.parse(localStorage.getItem("salesHistory")) || [];
+
+/* =========================
+   GUARDAR STORAGE
+========================= */
+
+function saveDailySales(){
+
+    localStorage.setItem(
+        "dailySales",
+        JSON.stringify(allSales)
+    );
+}
+
+
+/* =========================
+   CREAR FECHA
+========================= */
+
+function ensureDateExists(date){
+
+    if(!allSales[date]){
+
+        allSales[date] = {
+
+            food: [],
+            coffee: []
+
+        };
+
+        saveDailySales();
+    }
+}
+
+
+/* =========================
+   CARGAR FECHA
+========================= */
+
+function loadDate(date){
+
+    ensureDateExists(date);
+
+    currentDate = date;
+
+    foodSales =
+    Array.isArray(
+    allSales[currentDate].food
+    )
+    ?
+    [...allSales[currentDate].food]
+    :
+    [];
+
+    coffeeSales =
+    Array.isArray(
+    allSales[currentDate].coffee
+    )
+    ?
+    [...allSales[currentDate].coffee]
+    :
+    [];
+
+    renderFood();
+    renderCoffee();
+}
+
+
+/* =========================
+   INICIALIZAR
+========================= */
+
+ensureDateExists(currentDate);
+
+let foodSales =
+[...allSales[currentDate].food];
+
+let coffeeSales =
+[...allSales[currentDate].coffee];
+
+
+/* =========================
+   GUARDAR HISTORIAL
+========================= */
+
+function saveHistory(
+type,
+name,
+price,
+qty,
+total
+){
+
+    let history =
+    JSON.parse(
+    localStorage.getItem(
+    "salesHistory"
+    )
+    ) || [];
 
     history.unshift({
+
+        id: Date.now(),
 
         type,
         name,
@@ -1046,48 +1313,218 @@ function saveHistory(type, name, price, qty, total){
         qty,
         total,
 
-        date: new Date().toLocaleString("es-NI", {
-            weekday: "long",
-            day: "2-digit",
-            month: "long",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit"
+        dateKey: currentDate,
+
+        date:
+        new Date()
+        .toLocaleString(
+        "es-NI",
+        {
+            weekday:"long",
+            day:"2-digit",
+            month:"long",
+            year:"numeric",
+            hour:"2-digit",
+            minute:"2-digit",
+            second:"2-digit"
         })
 
     });
 
-    localStorage.setItem("salesHistory", JSON.stringify(history));
+    localStorage.setItem(
+        "salesHistory",
+        JSON.stringify(history)
+    );
 }
 
 
 /* =========================
-   COMIDAS
+   AGREGAR COMIDA
 ========================= */
 
 function addFood(){
 
-    let name = document.getElementById("foodName").value;
-    let price = parseFloat(document.getElementById("foodPrice").value);
-    let qty = parseInt(document.getElementById("foodQty").value);
+    if(
+    currentDate !==
+    getToday()
+    ){
 
-    if(!name || isNaN(price) || isNaN(qty)){
-        alert("Completa todos los campos");
+        alert(
+        "Presiona HOY para agregar ventas."
+        );
+
         return;
     }
 
-    foodSales.push({ name, price, qty });
+    let name =
+    document.getElementById(
+    "foodName"
+    )
+    .value
+    .trim();
 
-    localStorage.setItem("foodSales", JSON.stringify(foodSales));
+    let price =
+    parseFloat(
+    document.getElementById(
+    "foodPrice"
+    )
+    .value
+    );
 
-    saveHistory("Comidas y Frescos", name, price, qty, price * qty);
+    let qty =
+    parseInt(
+    document.getElementById(
+    "foodQty"
+    )
+    .value
+    );
+
+    if(
+        !name ||
+        isNaN(price) ||
+        isNaN(qty)
+    ){
+
+        alert(
+        "Completa todos los campos"
+        );
+
+        return;
+    }
+
+    const sale = {
+
+        id: Date.now(),
+
+        name,
+        price,
+        qty
+
+    };
+
+    foodSales.push(sale);
+
+    allSales[currentDate].food =
+    [...foodSales];
+
+    saveDailySales();
+
+    saveHistory(
+        "Comidas y Frescos",
+        name,
+        price,
+        qty,
+        price * qty
+    );
 
     renderFood();
 
-    document.getElementById("foodName").value = "";
-    document.getElementById("foodPrice").value = "";
-    document.getElementById("foodQty").value = "";
+    document.getElementById(
+    "foodName"
+    ).value = "";
+
+    document.getElementById(
+    "foodPrice"
+    ).value = "";
+
+    document.getElementById(
+    "foodQty"
+    ).value = "";
+}
+
+
+/* =========================
+   AGREGAR CAFÉ
+========================= */
+
+function addCoffee(){
+
+    if(
+    currentDate !==
+    getToday()
+    ){
+
+        alert(
+        "Presiona HOY para agregar ventas."
+        );
+
+        return;
+    }
+
+    let name =
+    document.getElementById(
+    "coffeeName"
+    )
+    .value
+    .trim();
+
+    let price =
+    parseFloat(
+    document.getElementById(
+    "coffeePrice"
+    )
+    .value
+    );
+
+    let qty =
+    parseInt(
+    document.getElementById(
+    "coffeeQty"
+    )
+    .value
+    );
+
+    if(
+        !name ||
+        isNaN(price) ||
+        isNaN(qty)
+    ){
+
+        alert(
+        "Completa todos los campos"
+        );
+
+        return;
+    }
+
+    const sale = {
+
+        id: Date.now(),
+
+        name,
+        price,
+        qty
+
+    };
+
+    coffeeSales.push(sale);
+
+    allSales[currentDate].coffee =
+    [...coffeeSales];
+
+    saveDailySales();
+
+    saveHistory(
+        "Pan y Café",
+        name,
+        price,
+        qty,
+        price * qty
+    );
+
+    renderCoffee();
+
+    document.getElementById(
+    "coffeeName"
+    ).value = "";
+
+    document.getElementById(
+    "coffeePrice"
+    ).value = "";
+
+    document.getElementById(
+    "coffeeQty"
+    ).value = "";
 }
 
 
@@ -1097,76 +1534,75 @@ function addFood(){
 
 function renderFood(){
 
-    let table = document.getElementById("foodTable");
+    const table =
+    document.getElementById(
+    "foodTable"
+    );
+
     if(!table) return;
 
     table.innerHTML = "";
 
     let total = 0;
 
-    foodSales.forEach((sale, index) => {
+    foodSales.forEach(
+    (sale,index)=>{
 
-        let subtotal = sale.price * sale.qty;
+        let subtotal =
+        sale.price * sale.qty;
+
         total += subtotal;
 
         table.innerHTML += `
+
         <tr>
-            <td>${sale.name}</td>
-            <td>C$ ${sale.price.toFixed(2)}</td>
-            <td>${sale.qty}</td>
-            <td>C$ ${subtotal.toFixed(2)}</td>
+
             <td>
-                <button class="delete" onclick="deleteFood(${index})">
-                    <i class="fa-solid fa-trash"></i>
-                </button>
+                ${sale.name}
             </td>
-        </tr>`;
+
+            <td>
+                C$ ${sale.price.toFixed(2)}
+            </td>
+
+            <td>
+                ${sale.qty}
+            </td>
+
+            <td>
+                C$ ${subtotal.toFixed(2)}
+            </td>
+
+            <td>
+
+                <button
+                class="delete"
+                onclick="deleteFood(${index})">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                </button>
+
+            </td>
+
+        </tr>
+
+        `;
     });
 
-    document.getElementById("foodTotal").innerText = "C$ " + total.toFixed(2);
-    document.getElementById("foodSummary").innerText = "C$ " + total.toFixed(2);
+    document.getElementById(
+    "foodTotal"
+    ).innerText =
+    "C$ " +
+    total.toFixed(2);
+
+    document.getElementById(
+    "foodSummary"
+    ).innerText =
+    "C$ " +
+    total.toFixed(2);
 
     updateGeneral();
-}
-
-
-/* =========================
-   DELETE FOOD
-========================= */
-
-function deleteFood(index){
-    foodSales.splice(index,1);
-    localStorage.setItem("foodSales", JSON.stringify(foodSales));
-    renderFood();
-}
-
-
-/* =========================
-   CAFÉ
-========================= */
-
-function addCoffee(){
-
-    let name = document.getElementById("coffeeName").value;
-    let price = parseFloat(document.getElementById("coffeePrice").value);
-    let qty = parseInt(document.getElementById("coffeeQty").value);
-
-    if(!name || isNaN(price) || isNaN(qty)){
-        alert("Completa todos los campos");
-        return;
-    }
-
-    coffeeSales.push({ name, price, qty });
-
-    localStorage.setItem("coffeeSales", JSON.stringify(coffeeSales));
-
-    saveHistory("Pan y Café", name, price, qty, price * qty);
-
-    renderCoffee();
-
-    document.getElementById("coffeeName").value = "";
-    document.getElementById("coffeePrice").value = "";
-    document.getElementById("coffeeQty").value = "";
 }
 
 
@@ -1176,46 +1612,144 @@ function addCoffee(){
 
 function renderCoffee(){
 
-    let table = document.getElementById("coffeeTable");
+    const table =
+    document.getElementById(
+    "coffeeTable"
+    );
+
     if(!table) return;
 
     table.innerHTML = "";
 
     let total = 0;
 
-    coffeeSales.forEach((sale, index) => {
+    coffeeSales.forEach(
+    (sale,index)=>{
 
-        let subtotal = sale.price * sale.qty;
+        let subtotal =
+        sale.price * sale.qty;
+
         total += subtotal;
 
         table.innerHTML += `
+
         <tr>
-            <td>${sale.name}</td>
-            <td>C$ ${sale.price.toFixed(2)}</td>
-            <td>${sale.qty}</td>
-            <td>C$ ${subtotal.toFixed(2)}</td>
+
             <td>
-                <button class="delete" onclick="deleteCoffee(${index})">
-                    <i class="fa-solid fa-trash"></i>
-                </button>
+                ${sale.name}
             </td>
-        </tr>`;
+
+            <td>
+                C$ ${sale.price.toFixed(2)}
+            </td>
+
+            <td>
+                ${sale.qty}
+            </td>
+
+            <td>
+                C$ ${subtotal.toFixed(2)}
+            </td>
+
+            <td>
+
+                <button
+                class="delete"
+                onclick="deleteCoffee(${index})">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                </button>
+
+            </td>
+
+        </tr>
+
+        `;
     });
 
-    document.getElementById("coffeeTotal").innerText = "C$ " + total.toFixed(2);
-    document.getElementById("coffeeSummary").innerText = "C$ " + total.toFixed(2);
+    document.getElementById(
+    "coffeeTotal"
+    ).innerText =
+    "C$ " +
+    total.toFixed(2);
+
+    document.getElementById(
+    "coffeeSummary"
+    ).innerText =
+    "C$ " +
+    total.toFixed(2);
 
     updateGeneral();
 }
 
 
 /* =========================
-   DELETE CAFÉ
+   ELIMINAR COMIDA
+========================= */
+
+function deleteFood(index){
+
+    if(
+    currentDate !==
+    getToday()
+    ){
+
+        alert(
+        "No puedes eliminar ventas antiguas."
+        );
+
+        return;
+    }
+
+    if(
+    !confirm(
+    "¿Eliminar esta venta?"
+    )
+    ) return;
+
+    foodSales.splice(index,1);
+
+    allSales[currentDate].food =
+    [...foodSales];
+
+    saveDailySales();
+
+    renderFood();
+}
+
+
+/* =========================
+   ELIMINAR CAFÉ
 ========================= */
 
 function deleteCoffee(index){
+
+    if(
+    currentDate !==
+    getToday()
+    ){
+
+        alert(
+        "No puedes eliminar ventas antiguas."
+        );
+
+        return;
+    }
+
+    if(
+    !confirm(
+    "¿Eliminar esta venta?"
+    )
+    ) return;
+
     coffeeSales.splice(index,1);
-    localStorage.setItem("coffeeSales", JSON.stringify(coffeeSales));
+
+    allSales[currentDate].coffee =
+    [...coffeeSales];
+
+    saveDailySales();
+
     renderCoffee();
 }
 
@@ -1226,70 +1760,277 @@ function deleteCoffee(index){
 
 function updateGeneral(){
 
-    let foodTotal = foodSales.reduce((a, b) => a + (b.price * b.qty), 0);
-    let coffeeTotal = coffeeSales.reduce((a, b) => a + (b.price * b.qty), 0);
+    let foodTotal =
+    foodSales.reduce(
+    (a,b)=>
+    a + (b.price * b.qty),
+    0
+    );
 
-    let total = foodTotal + coffeeTotal;
+    let coffeeTotal =
+    coffeeSales.reduce(
+    (a,b)=>
+    a + (b.price * b.qty),
+    0
+    );
 
-    document.getElementById("generalTotal").innerText = "C$ " + total.toFixed(2);
-    document.getElementById("generalSummary").innerText = "C$ " + total.toFixed(2);
+    let total =
+    foodTotal +
+    coffeeTotal;
+
+    document.getElementById(
+    "generalTotal"
+    ).innerText =
+    "C$ " +
+    total.toFixed(2);
+
+    document.getElementById(
+    "generalSummary"
+    ).innerText =
+    "C$ " +
+    total.toFixed(2);
 }
 
 
 /* =========================
-   INICIAR
+   FILTRAR FECHA
 ========================= */
 
-renderFood();
-renderCoffee();
-updateGeneral();
+function filterSales(){
 
+    const selected =
+    document.getElementById(
+    "filterDate"
+    ).value;
 
-/* =========================
-   INSTALAR COMO APP (PWA)
-========================= */
+    if(!selected){
 
-/* 1. REGISTRAR SERVICE WORKER */
-if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("sw.js");
+        alert(
+        "Selecciona una fecha"
+        );
+
+        return;
+    }
+
+    loadDate(selected);
 }
 
 
-/* 2. BOTÓN AUTOMÁTICO "INSTALAR APP" */
+/* =========================
+   MOSTRAR HOY
+========================= */
+
+function showToday(){
+
+    loadDate(
+    getToday()
+    );
+
+    document.getElementById(
+    "filterDate"
+    ).value = "";
+}
+
+
+/* =========================
+   ACTUALIZAR STORAGE
+========================= */
+
+window.addEventListener(
+"storage",
+()=>{
+
+    allSales =
+    JSON.parse(
+    localStorage.getItem(
+    "dailySales"
+    )
+    ) || {};
+
+    loadDate(currentDate);
+});
+
+
+/* =========================
+   SERVICE WORKER
+========================= */
+
+if(
+"serviceWorker"
+in navigator
+){
+
+    navigator
+    .serviceWorker
+    .register("sw.js")
+    .then(()=>{
+
+        console.log(
+        "SW registrado"
+        );
+
+    })
+    .catch(error=>{
+
+        console.log(error);
+
+    });
+}
+
+
+/* =========================
+   INSTALAR APP
+========================= */
+
 let deferredPrompt;
 
-window.addEventListener("beforeinstallprompt", (e) => {
+window.addEventListener(
+"beforeinstallprompt",
+(e)=>{
+
     e.preventDefault();
+
     deferredPrompt = e;
 
-    let btn = document.createElement("button");
-    btn.innerHTML = "📲 Instalar App";
-    btn.id = "installBtn";
+    if(
+    document.getElementById(
+    "installBtn"
+    )
+    ) return;
 
-    btn.style.position = "fixed";
-    btn.style.bottom = "80px";
-    btn.style.right = "20px";
-    btn.style.padding = "14px 18px";
-    btn.style.borderRadius = "50px";
-    btn.style.border = "none";
-    btn.style.cursor = "pointer";
-    btn.style.background = "linear-gradient(135deg,#00c6ff,#7b2ff7)";
-    btn.style.color = "white";
-    btn.style.fontWeight = "600";
-    btn.style.boxShadow = "0 10px 25px rgba(0,0,0,.3)";
-    btn.style.zIndex = "999";
+    let btn =
+    document.createElement(
+    "button"
+    );
 
-    btn.onclick = async () => {
+    btn.id =
+    "installBtn";
+
+    btn.innerHTML =
+    "📲 Instalar App";
+
+    btn.style.position =
+    "fixed";
+
+    btn.style.bottom =
+    "80px";
+
+    btn.style.right =
+    "20px";
+
+    btn.style.padding =
+    "14px 18px";
+
+    btn.style.borderRadius =
+    "50px";
+
+    btn.style.border =
+    "none";
+
+    btn.style.cursor =
+    "pointer";
+
+    btn.style.background =
+    "linear-gradient(135deg,#00c6ff,#7b2ff7)";
+
+    btn.style.color =
+    "white";
+
+    btn.style.fontWeight =
+    "700";
+
+    btn.style.boxShadow =
+    "0 10px 25px rgba(0,0,0,.3)";
+
+    btn.style.zIndex =
+    "999";
+
+    btn.onclick =
+    async ()=>{
+
+        if(
+        !deferredPrompt
+        ){
+
+            alert(
+            "La app ya está instalada o no es compatible."
+            );
+
+            return;
+        }
+
         deferredPrompt.prompt();
-        const choice = await deferredPrompt.userChoice;
 
-        if (choice.outcome === "accepted") {
+        const choice =
+        await deferredPrompt.userChoice;
+
+        if(
+        choice.outcome ===
+        "accepted"
+        ){
+
             btn.remove();
         }
+
+        deferredPrompt =
+        null;
     };
 
     document.body.appendChild(btn);
 });
+
+
+/* =========================
+   ENTER PARA AGREGAR
+========================= */
+
+document.addEventListener(
+"keypress",
+(e)=>{
+
+    if(e.key === "Enter"){
+
+        if(
+        document.activeElement
+        .id
+        .includes("food")
+        ){
+
+            addFood();
+        }
+
+        if(
+        document.activeElement
+        .id
+        .includes("coffee")
+        ){
+
+            addCoffee();
+        }
+    }
+});
+
+
+/* =========================
+   RECARGAR DATOS
+========================= */
+
+window.addEventListener(
+"load",
+()=>{
+
+    allSales =
+    JSON.parse(
+    localStorage.getItem(
+    "dailySales"
+    )
+    ) || {};
+
+    ensureDateExists(currentDate);
+
+    loadDate(currentDate);
+});
+
 </script>
 </body>
 </html>
