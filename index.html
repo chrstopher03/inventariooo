@@ -1144,7 +1144,9 @@ min-width:450px;
 
 </div>
 
-</body><script>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
 
 /* =========================
    FECHA HEADER
@@ -1152,27 +1154,67 @@ min-width:450px;
 
 function actualizarFechaHeader(){
 
-    const el =
-    document.getElementById(
-    "fechaTexto"
-    );
+    const el = document.getElementById("fechaTexto");
 
     if(!el) return;
 
     const fecha = new Date();
 
-    el.innerHTML =
-    fecha.toLocaleDateString(
-    "es-NI",
-    {
+    el.innerHTML = fecha.toLocaleDateString("es-NI",{
         weekday:"long",
         day:"numeric",
         month:"long",
         year:"numeric"
     });
+
 }
 
 actualizarFechaHeader();
+
+
+/* =========================
+   ALERTAS PROFESIONALES
+========================= */
+
+function alertaError(texto){
+
+    Swal.fire({
+        icon:"error",
+        title:"Error",
+        text:texto,
+        background:"#1f1f2e",
+        color:"#fff",
+        confirmButtonColor:"#e74c3c"
+    });
+
+}
+
+function alertaInfo(texto){
+
+    Swal.fire({
+        icon:"info",
+        title:"Información",
+        text:texto,
+        background:"#1f1f2e",
+        color:"#fff",
+        confirmButtonColor:"#3498db"
+    });
+
+}
+
+function alertaExito(texto){
+
+    Swal.fire({
+        icon:"success",
+        title:"Venta registrada",
+        text:texto,
+        background:"#1f1f2e",
+        color:"#fff",
+        timer:1800,
+        showConfirmButton:false
+    });
+
+}
 
 
 /* =========================
@@ -1183,11 +1225,10 @@ function getToday(){
 
     const d = new Date();
 
-    return d.getFullYear() + "-" +
-    String(d.getMonth()+1)
-    .padStart(2,"0") + "-" +
-    String(d.getDate())
-    .padStart(2,"0");
+    return d.getFullYear()+"-"+
+    String(d.getMonth()+1).padStart(2,"0")+"-"+
+    String(d.getDate()).padStart(2,"0");
+
 }
 
 let currentDate = getToday();
@@ -1198,11 +1239,7 @@ let currentDate = getToday();
 ========================= */
 
 let allSales =
-JSON.parse(
-localStorage.getItem(
-"dailySales"
-)
-) || {};
+JSON.parse(localStorage.getItem("dailySales")) || {};
 
 
 /* =========================
@@ -1215,6 +1252,7 @@ function saveDailySales(){
         "dailySales",
         JSON.stringify(allSales)
     );
+
 }
 
 
@@ -1226,15 +1264,15 @@ function ensureDateExists(date){
 
     if(!allSales[date]){
 
-        allSales[date] = {
-
-            food: [],
-            coffee: []
-
+        allSales[date]={
+            food:[],
+            coffee:[]
         };
 
         saveDailySales();
+
     }
+
 }
 
 
@@ -1246,28 +1284,19 @@ function loadDate(date){
 
     ensureDateExists(date);
 
-    currentDate = date;
+    currentDate=date;
 
-    foodSales =
-    Array.isArray(
-    allSales[currentDate].food
-    )
-    ?
-    [...allSales[currentDate].food]
-    :
-    [];
+    foodSales=Array.isArray(allSales[currentDate].food)
+    ? [...allSales[currentDate].food]
+    : [];
 
-    coffeeSales =
-    Array.isArray(
-    allSales[currentDate].coffee
-    )
-    ?
-    [...allSales[currentDate].coffee]
-    :
-    [];
+    coffeeSales=Array.isArray(allSales[currentDate].coffee)
+    ? [...allSales[currentDate].coffee]
+    : [];
 
     renderFood();
     renderCoffee();
+
 }
 
 
@@ -1277,56 +1306,52 @@ function loadDate(date){
 
 ensureDateExists(currentDate);
 
-let foodSales =
-[...allSales[currentDate].food];
+let foodSales=[...allSales[currentDate].food];
 
-let coffeeSales =
-[...allSales[currentDate].coffee];
+let coffeeSales=[...allSales[currentDate].coffee];
 
 
 /* =========================
    GUARDAR HISTORIAL
 ========================= */
 
-function saveHistory(
-type,
-name,
-price,
-qty,
-total
-){
+function saveHistory(type,name,price,qty,total){
 
-    let history =
-    JSON.parse(
-    localStorage.getItem(
-    "salesHistory"
-    )
-    ) || [];
+    let history=
+    JSON.parse(localStorage.getItem("salesHistory")) || [];
 
     history.unshift({
 
-        id: Date.now(),
+        id:Date.now(),
 
         type,
+
         name,
+
         price,
+
         qty,
+
         total,
 
-        dateKey: currentDate,
+        dateKey:currentDate,
 
-        date:
-        new Date()
-        .toLocaleString(
-        "es-NI",
-        {
+        date:new Date().toLocaleString("es-NI",{
+
             weekday:"long",
+
             day:"2-digit",
+
             month:"long",
+
             year:"numeric",
+
             hour:"2-digit",
+
             minute:"2-digit",
+
             second:"2-digit"
+
         })
 
     });
@@ -1335,6 +1360,7 @@ total
         "salesHistory",
         JSON.stringify(history)
     );
+
 }
 
 
@@ -1344,68 +1370,43 @@ total
 
 function addFood(){
 
-    if(
-    currentDate !==
-    getToday()
-    ){
+    if(currentDate!==getToday()){
 
-        alert(
-        "Presiona HOY para agregar ventas."
-        );
+        alertaInfo("Presiona HOY para agregar ventas.");
 
         return;
+
     }
 
-    let name =
-    document.getElementById(
-    "foodName"
-    )
-    .value
-    .trim();
+    let name=document.getElementById("foodName").value.trim();
 
-    let price =
-    parseFloat(
-    document.getElementById(
-    "foodPrice"
-    )
-    .value
-    );
+    let price=parseFloat(document.getElementById("foodPrice").value);
 
-    let qty =
-    parseInt(
-    document.getElementById(
-    "foodQty"
-    )
-    .value
-    );
+    let qty=parseInt(document.getElementById("foodQty").value);
 
-    if(
-        !name ||
-        isNaN(price) ||
-        isNaN(qty)
-    ){
+    if(!name || isNaN(price) || isNaN(qty)){
 
-        alert(
-        "Completa todos los campos"
-        );
+        alertaError("Completa todos los campos.");
 
         return;
+
     }
 
-    const sale = {
+    const sale={
 
-        id: Date.now(),
+        id:Date.now(),
 
         name,
+
         price,
+
         qty
 
     };
 
     foodSales.push(sale);
 
-    allSales[currentDate].food =
-    [...foodSales];
+    allSales[currentDate].food=[...foodSales];
 
     saveDailySales();
 
@@ -1414,22 +1415,17 @@ function addFood(){
         name,
         price,
         qty,
-        price * qty
+        price*qty
     );
 
     renderFood();
 
-    document.getElementById(
-    "foodName"
-    ).value = "";
+    document.getElementById("foodName").value="";
+    document.getElementById("foodPrice").value="";
+    document.getElementById("foodQty").value="";
 
-    document.getElementById(
-    "foodPrice"
-    ).value = "";
+    alertaExito("La venta se guardó correctamente.");
 
-    document.getElementById(
-    "foodQty"
-    ).value = "";
 }
 
 
@@ -1439,68 +1435,43 @@ function addFood(){
 
 function addCoffee(){
 
-    if(
-    currentDate !==
-    getToday()
-    ){
+    if(currentDate!==getToday()){
 
-        alert(
-        "Presiona HOY para agregar ventas."
-        );
+        alertaInfo("Presiona HOY para agregar ventas.");
 
         return;
+
     }
 
-    let name =
-    document.getElementById(
-    "coffeeName"
-    )
-    .value
-    .trim();
+    let name=document.getElementById("coffeeName").value.trim();
 
-    let price =
-    parseFloat(
-    document.getElementById(
-    "coffeePrice"
-    )
-    .value
-    );
+    let price=parseFloat(document.getElementById("coffeePrice").value);
 
-    let qty =
-    parseInt(
-    document.getElementById(
-    "coffeeQty"
-    )
-    .value
-    );
+    let qty=parseInt(document.getElementById("coffeeQty").value);
 
-    if(
-        !name ||
-        isNaN(price) ||
-        isNaN(qty)
-    ){
+    if(!name || isNaN(price) || isNaN(qty)){
 
-        alert(
-        "Completa todos los campos"
-        );
+        alertaError("Completa todos los campos.");
 
         return;
+
     }
 
-    const sale = {
+    const sale={
 
-        id: Date.now(),
+        id:Date.now(),
 
         name,
+
         price,
+
         qty
 
     };
 
     coffeeSales.push(sale);
 
-    allSales[currentDate].coffee =
-    [...coffeeSales];
+    allSales[currentDate].coffee=[...coffeeSales];
 
     saveDailySales();
 
@@ -1509,24 +1480,18 @@ function addCoffee(){
         name,
         price,
         qty,
-        price * qty
+        price*qty
     );
 
     renderCoffee();
 
-    document.getElementById(
-    "coffeeName"
-    ).value = "";
+    document.getElementById("coffeeName").value="";
+    document.getElementById("coffeePrice").value="";
+    document.getElementById("coffeeQty").value="";
 
-    document.getElementById(
-    "coffeePrice"
-    ).value = "";
+    alertaExito("La venta se guardó correctamente.");
 
-    document.getElementById(
-    "coffeeQty"
-    ).value = "";
 }
-
 
 /* =========================
    RENDER COMIDAS
@@ -1682,40 +1647,78 @@ function renderCoffee(){
 
     updateGeneral();
 }
-
-
 /* =========================
    ELIMINAR COMIDA
 ========================= */
 
-function deleteFood(index){
+async function deleteFood(index){
 
-    if(
-    currentDate !==
-    getToday()
-    ){
+    if(currentDate !== getToday()){
 
-        alert(
-        "No puedes eliminar ventas antiguas."
-        );
+        Swal.fire({
+            icon:"error",
+            title:"Acción no permitida",
+            text:"No puedes eliminar ventas de fechas anteriores.",
+            background:"#1f1f2e",
+            color:"#fff",
+            confirmButtonColor:"#e74c3c"
+        });
 
         return;
     }
 
-    if(
-    !confirm(
-    "¿Eliminar esta venta?"
-    )
-    ) return;
+    const result = await Swal.fire({
+
+        title:"¿Eliminar venta?",
+
+        text:"Esta acción no se puede deshacer.",
+
+        icon:"warning",
+
+        showCancelButton:true,
+
+        confirmButtonText:"Sí, eliminar",
+
+        cancelButtonText:"Cancelar",
+
+        confirmButtonColor:"#e74c3c",
+
+        cancelButtonColor:"#6c757d",
+
+        background:"#1f1f2e",
+
+        color:"#fff"
+
+    });
+
+    if(!result.isConfirmed) return;
 
     foodSales.splice(index,1);
 
-    allSales[currentDate].food =
-    [...foodSales];
+    allSales[currentDate].food=[...foodSales];
 
     saveDailySales();
 
     renderFood();
+
+    Swal.fire({
+
+        icon:"success",
+
+        title:"Eliminado",
+
+        text:"La venta fue eliminada correctamente.",
+
+        timer:1500,
+
+        showConfirmButton:false,
+
+        background:"#1f1f2e",
+
+        color:"#fff"
+
+    });
+
 }
 
 
@@ -1723,34 +1726,74 @@ function deleteFood(index){
    ELIMINAR CAFÉ
 ========================= */
 
-function deleteCoffee(index){
+async function deleteCoffee(index){
 
-    if(
-    currentDate !==
-    getToday()
-    ){
+    if(currentDate !== getToday()){
 
-        alert(
-        "No puedes eliminar ventas antiguas."
-        );
+        Swal.fire({
+            icon:"error",
+            title:"Acción no permitida",
+            text:"No puedes eliminar ventas de fechas anteriores.",
+            background:"#1f1f2e",
+            color:"#fff",
+            confirmButtonColor:"#e74c3c"
+        });
 
         return;
     }
 
-    if(
-    !confirm(
-    "¿Eliminar esta venta?"
-    )
-    ) return;
+    const result = await Swal.fire({
+
+        title:"¿Eliminar venta?",
+
+        text:"Esta acción no se puede deshacer.",
+
+        icon:"warning",
+
+        showCancelButton:true,
+
+        confirmButtonText:"Sí, eliminar",
+
+        cancelButtonText:"Cancelar",
+
+        confirmButtonColor:"#e74c3c",
+
+        cancelButtonColor:"#6c757d",
+
+        background:"#1f1f2e",
+
+        color:"#fff"
+
+    });
+
+    if(!result.isConfirmed) return;
 
     coffeeSales.splice(index,1);
 
-    allSales[currentDate].coffee =
-    [...coffeeSales];
+    allSales[currentDate].coffee=[...coffeeSales];
 
     saveDailySales();
 
     renderCoffee();
+
+    Swal.fire({
+
+        icon:"success",
+
+        title:"Eliminado",
+
+        text:"La venta fue eliminada correctamente.",
+
+        timer:1500,
+
+        showConfirmButton:false,
+
+        background:"#1f1f2e",
+
+        color:"#fff"
+
+    });
+
 }
 
 
@@ -1762,35 +1805,25 @@ function updateGeneral(){
 
     let foodTotal =
     foodSales.reduce(
-    (a,b)=>
-    a + (b.price * b.qty),
-    0
+        (a,b)=>a+(b.price*b.qty),
+        0
     );
 
     let coffeeTotal =
     coffeeSales.reduce(
-    (a,b)=>
-    a + (b.price * b.qty),
-    0
+        (a,b)=>a+(b.price*b.qty),
+        0
     );
 
-    let total =
-    foodTotal +
-    coffeeTotal;
+    let total = foodTotal + coffeeTotal;
 
-    document.getElementById(
-    "generalTotal"
-    ).innerText =
-    "C$ " +
-    total.toFixed(2);
+    document.getElementById("generalTotal").innerText =
+    "C$ " + total.toFixed(2);
 
-    document.getElementById(
-    "generalSummary"
-    ).innerText =
-    "C$ " +
-    total.toFixed(2);
+    document.getElementById("generalSummary").innerText =
+    "C$ " + total.toFixed(2);
+
 }
-
 
 /* =========================
    FILTRAR FECHA

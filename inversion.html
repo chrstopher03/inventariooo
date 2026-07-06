@@ -354,12 +354,11 @@ td{
     </div>
 
 </div>
-
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <!-- 🔥 LIBRERÍA PDF -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 <script>
-
 /* =========================
    FECHA
 ========================= */
@@ -369,7 +368,7 @@ function actualizarFecha(){
     const fecha = new Date();
 
     document.getElementById("fechaActual").innerHTML =
-    fecha.toLocaleDateString("es-NI", {
+    fecha.toLocaleDateString("es-NI",{
         weekday:"long",
         day:"numeric",
         month:"long",
@@ -384,16 +383,59 @@ actualizarFecha();
    STORAGE
 ========================= */
 
-let entregas = JSON.parse(localStorage.getItem("entregasNegocio")) || [];
-let gastos = JSON.parse(localStorage.getItem("gastosNegocio")) || [];
+let entregas =
+JSON.parse(
+localStorage.getItem("entregasNegocio")
+) || [];
+
+let gastos =
+JSON.parse(
+localStorage.getItem("gastosNegocio")
+) || [];
+
+/* =========================
+   ALERTAS PRO
+========================= */
+
+function alertaError(mensaje){
+
+    Swal.fire({
+        icon:"error",
+        title:"Error",
+        text:mensaje,
+        confirmButtonColor:"#5d12d9"
+    });
+
+}
+
+function alertaExito(mensaje){
+
+    Swal.fire({
+        icon:"success",
+        title:"Éxito",
+        text:mensaje,
+        timer:1800,
+        showConfirmButton:false
+    });
+
+}
 
 /* =========================
    GUARDAR
 ========================= */
 
 function guardarDatos(){
-    localStorage.setItem("entregasNegocio", JSON.stringify(entregas));
-    localStorage.setItem("gastosNegocio", JSON.stringify(gastos));
+
+    localStorage.setItem(
+        "entregasNegocio",
+        JSON.stringify(entregas)
+    );
+
+    localStorage.setItem(
+        "gastosNegocio",
+        JSON.stringify(gastos)
+    );
+
 }
 
 /* =========================
@@ -402,28 +444,54 @@ function guardarDatos(){
 
 function agregarEntrega(){
 
-    let persona = document.getElementById("persona").value.trim();
-    let monto = parseFloat(document.getElementById("monto").value);
-    let tipo = document.getElementById("tipoEntrega").value;
+    let persona =
+    document.getElementById("persona")
+    .value.trim();
+
+    let monto =
+    parseFloat(
+    document.getElementById("monto")
+    .value);
+
+    let tipo =
+    document.getElementById("tipoEntrega")
+    .value;
 
     if(!persona || isNaN(monto)){
-        alert("Completa todos los campos");
+
+        alertaError(
+        "Completa todos los campos."
+        );
+
         return;
     }
 
     entregas.unshift({
-        id: Date.now(),
+
+        id:Date.now(),
+
         persona,
+
         monto,
+
         tipo,
-        fecha: new Date().toLocaleString("es-NI")
+
+        fecha:new Date()
+        .toLocaleString("es-NI")
+
     });
 
     guardarDatos();
+
     renderEntregas();
 
-    document.getElementById("persona").value = "";
-    document.getElementById("monto").value = "";
+    document.getElementById("persona").value="";
+    document.getElementById("monto").value="";
+
+    alertaExito(
+    "Entrega registrada correctamente"
+    );
+
 }
 
 /* =========================
@@ -432,29 +500,55 @@ function agregarEntrega(){
 
 function agregarGasto(){
 
-    let producto = document.getElementById("producto").value.trim();
-    let gasto = parseFloat(document.getElementById("gasto").value);
-    let comprador = document.getElementById("comprador").value.trim();
+    let producto =
+    document.getElementById("producto")
+    .value.trim();
+
+    let gasto =
+    parseFloat(
+    document.getElementById("gasto")
+    .value);
+
+    let comprador =
+    document.getElementById("comprador")
+    .value.trim();
 
     if(!producto || isNaN(gasto) || !comprador){
-        alert("Completa todos los campos");
+
+        alertaError(
+        "Completa todos los campos."
+        );
+
         return;
     }
 
     gastos.unshift({
-        id: Date.now(),
+
+        id:Date.now(),
+
         producto,
+
         gasto,
+
         comprador,
-        fecha: new Date().toLocaleString("es-NI")
+
+        fecha:new Date()
+        .toLocaleString("es-NI")
+
     });
 
     guardarDatos();
+
     renderGastos();
 
-    document.getElementById("producto").value = "";
-    document.getElementById("gasto").value = "";
-    document.getElementById("comprador").value = "";
+    document.getElementById("producto").value="";
+    document.getElementById("gasto").value="";
+    document.getElementById("comprador").value="";
+
+    alertaExito(
+    "Gasto registrado correctamente"
+    );
+
 }
 
 /* =========================
@@ -463,10 +557,14 @@ function agregarGasto(){
 
 function renderEntregas(){
 
-    const tabla = document.getElementById("tablaEntregas");
-    tabla.innerHTML = "";
+    const tabla =
+    document.getElementById(
+    "tablaEntregas"
+    );
 
-    let total = 0;
+    tabla.innerHTML="";
+
+    let total=0;
 
     entregas.forEach((e,index)=>{
 
@@ -478,20 +576,35 @@ function renderEntregas(){
             <td>${e.tipo}</td>
             <td>C$ ${e.monto.toFixed(2)}</td>
             <td>${e.fecha}</td>
-            <td><button class="delete" onclick="eliminarEntrega(${index})">🗑</button></td>
+            <td>
+                <button
+                class="delete"
+                onclick="eliminarEntrega(${index})">
+                🗑
+                </button>
+            </td>
         </tr>`;
     });
 
-    document.getElementById("totalEntregado").innerText = "C$ " + total.toFixed(2);
+    document.getElementById(
+    "totalEntregado"
+    ).innerText =
+    "C$ " + total.toFixed(2);
+
     actualizarGeneral();
+
 }
 
 function renderGastos(){
 
-    const tabla = document.getElementById("tablaGastos");
-    tabla.innerHTML = "";
+    const tabla =
+    document.getElementById(
+    "tablaGastos"
+    );
 
-    let total = 0;
+    tabla.innerHTML="";
+
+    let total=0;
 
     gastos.forEach((g,index)=>{
 
@@ -503,32 +616,102 @@ function renderGastos(){
             <td>${g.comprador}</td>
             <td>C$ ${g.gasto.toFixed(2)}</td>
             <td>${g.fecha}</td>
-            <td><button class="delete" onclick="eliminarGasto(${index})">🗑</button></td>
+            <td>
+                <button
+                class="delete"
+                onclick="eliminarGasto(${index})">
+                🗑
+                </button>
+            </td>
         </tr>`;
     });
 
-    document.getElementById("totalGastos").innerText = "C$ " + total.toFixed(2);
+    document.getElementById(
+    "totalGastos"
+    ).innerText =
+    "C$ " + total.toFixed(2);
+
     actualizarGeneral();
+
 }
 
 /* =========================
    ELIMINAR
 ========================= */
 
-function eliminarEntrega(index){
-    if(!confirm("¿Eliminar entrega?")) return;
+async function eliminarEntrega(index){
+
+    const result =
+    await Swal.fire({
+
+        title:"¿Eliminar entrega?",
+
+        text:"Esta acción no se puede deshacer.",
+
+        icon:"warning",
+
+        showCancelButton:true,
+
+        confirmButtonColor:"#d33",
+
+        cancelButtonColor:"#5d12d9",
+
+        confirmButtonText:"Eliminar",
+
+        cancelButtonText:"Cancelar"
+
+    });
+
+    if(!result.isConfirmed) return;
+
     entregas.splice(index,1);
+
     guardarDatos();
+
     renderEntregas();
+
+    alertaExito(
+    "Entrega eliminada"
+    );
+
 }
 
-function eliminarGasto(index){
-    if(!confirm("¿Eliminar gasto?")) return;
+async function eliminarGasto(index){
+
+    const result =
+    await Swal.fire({
+
+        title:"¿Eliminar gasto?",
+
+        text:"Esta acción no se puede deshacer.",
+
+        icon:"warning",
+
+        showCancelButton:true,
+
+        confirmButtonColor:"#d33",
+
+        cancelButtonColor:"#5d12d9",
+
+        confirmButtonText:"Eliminar",
+
+        cancelButtonText:"Cancelar"
+
+    });
+
+    if(!result.isConfirmed) return;
+
     gastos.splice(index,1);
-    guardarDatos();
-    renderGastos();
-}
 
+    guardarDatos();
+
+    renderGastos();
+
+    alertaExito(
+    "Gasto eliminado"
+    );
+
+}
 /* =========================
    TOTAL GENERAL
 ========================= */
