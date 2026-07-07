@@ -9,6 +9,21 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#5d12d9">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<meta name="apple-mobile-web-app-title" content="Ventas">
+
+<link rel="apple-touch-icon" href="logo.jpeg">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#5d12d9">
 <style>
 
@@ -1882,134 +1897,124 @@ window.addEventListener(
 
     loadDate(currentDate);
 });
-
-
 /* =========================
    SERVICE WORKER
 ========================= */
 
-if(
-"serviceWorker"
-in navigator
-){
+if ("serviceWorker" in navigator) {
 
-    navigator
-    .serviceWorker
-    .register("sw.js")
-    .then(()=>{
+    window.addEventListener("load", () => {
 
-        console.log(
-        "SW registrado"
-        );
+        navigator.serviceWorker.register("./sw.js")
 
-    })
-    .catch(error=>{
+        .then((registration) => {
 
-        console.log(error);
+            console.log("✅ Service Worker registrado", registration);
+
+        })
+
+        .catch((error) => {
+
+            console.error("❌ Error registrando SW:", error);
+
+        });
 
     });
+
 }
 
 
 /* =========================
-   INSTALAR APP
+   INSTALAR APP (PWA)
 ========================= */
 
-let deferredPrompt;
+let deferredPrompt = null;
 
-window.addEventListener(
-"beforeinstallprompt",
-(e)=>{
+window.addEventListener("beforeinstallprompt", (e) => {
 
     e.preventDefault();
 
     deferredPrompt = e;
 
-    if(
-    document.getElementById(
-    "installBtn"
-    )
-    ) return;
+    if (document.getElementById("installBtn")) return;
 
-    let btn =
-    document.createElement(
-    "button"
-    );
+    const btn = document.createElement("button");
 
-    btn.id =
-    "installBtn";
+    btn.id = "installBtn";
 
-    btn.innerHTML =
-    "📲 Instalar App";
+    btn.innerHTML = "📲 Instalar App";
 
-    btn.style.position =
-    "fixed";
+    btn.style.cssText = `
+        position:fixed;
+        right:20px;
+        bottom:80px;
+        padding:14px 20px;
+        border:none;
+        border-radius:50px;
+        background:linear-gradient(135deg,#00c6ff,#7b2ff7);
+        color:#fff;
+        font-weight:bold;
+        cursor:pointer;
+        box-shadow:0 10px 25px rgba(0,0,0,.35);
+        z-index:99999;
+        transition:.3s;
+    `;
 
-    btn.style.bottom =
-    "80px";
+    btn.onmouseenter = () => {
 
-    btn.style.right =
-    "20px";
+        btn.style.transform = "scale(1.05)";
 
-    btn.style.padding =
-    "14px 18px";
+    };
 
-    btn.style.borderRadius =
-    "50px";
+    btn.onmouseleave = () => {
 
-    btn.style.border =
-    "none";
+        btn.style.transform = "scale(1)";
 
-    btn.style.cursor =
-    "pointer";
+    };
 
-    btn.style.background =
-    "linear-gradient(135deg,#00c6ff,#7b2ff7)";
+    btn.onclick = async () => {
 
-    btn.style.color =
-    "white";
+        if (!deferredPrompt) {
 
-    btn.style.fontWeight =
-    "700";
-
-    btn.style.boxShadow =
-    "0 10px 25px rgba(0,0,0,.3)";
-
-    btn.style.zIndex =
-    "999";
-
-    btn.onclick =
-    async ()=>{
-
-        if(
-        !deferredPrompt
-        ){
-
-            alert(
-            "La app ya está instalada o no es compatible."
-            );
+            alert("La instalación no está disponible en este dispositivo.");
 
             return;
+
         }
 
         deferredPrompt.prompt();
 
-        const choice =
-        await deferredPrompt.userChoice;
+        const { outcome } = await deferredPrompt.userChoice;
 
-        if(
-        choice.outcome ===
-        "accepted"
-        ){
+        console.log("Resultado:", outcome);
 
-            btn.remove();
-        }
+        deferredPrompt = null;
 
-        deferredPrompt =
-        null;
+        btn.remove();
+
     };
 
     document.body.appendChild(btn);
+
+});
+
+
+/* =========================
+   APP INSTALADA
+========================= */
+
+window.addEventListener("appinstalled", () => {
+
+    console.log("✅ Aplicación instalada.");
+
+    const btn = document.getElementById("installBtn");
+
+    if (btn) {
+
+        btn.remove();
+
+    }
+
 });
 
 
@@ -2017,30 +2022,34 @@ window.addEventListener(
    ENTER PARA AGREGAR
 ========================= */
 
-document.addEventListener(
-"keypress",
-(e)=>{
+document.addEventListener("keydown", (e) => {
 
-    if(e.key === "Enter"){
+    if (e.key !== "Enter") return;
 
-        if(
-        document.activeElement
-        .id
-        .includes("food")
-        ){
+    const active = document.activeElement;
+
+    if (!active || !active.id) return;
+
+    if (active.id.includes("food")) {
+
+        if (typeof addFood === "function") {
 
             addFood();
+
         }
 
-        if(
-        document.activeElement
-        .id
-        .includes("coffee")
-        ){
+    }
+
+    if (active.id.includes("coffee")) {
+
+        if (typeof addCoffee === "function") {
 
             addCoffee();
+
         }
+
     }
+
 });
 
 
@@ -2048,22 +2057,40 @@ document.addEventListener(
    RECARGAR DATOS
 ========================= */
 
-window.addEventListener(
-"load",
-()=>{
+window.addEventListener("load", () => {
 
-    allSales =
-    JSON.parse(
-    localStorage.getItem(
-    "dailySales"
-    )
-    ) || {};
+    try {
 
-    ensureDateExists(currentDate);
+        window.allSales = JSON.parse(
+            localStorage.getItem("dailySales")
+        ) || {};
 
-    loadDate(currentDate);
+    } catch {
+
+        window.allSales = {};
+
+    }
+
+    if (typeof currentDate === "undefined") {
+
+        window.currentDate =
+            new Date().toISOString().split("T")[0];
+
+    }
+
+    if (typeof ensureDateExists === "function") {
+
+        ensureDateExists(currentDate);
+
+    }
+
+    if (typeof loadDate === "function") {
+
+        loadDate(currentDate);
+
+    }
+
 });
-
 </script>
 </body>
 </html>

@@ -1171,59 +1171,174 @@ async function clearHistory(){
 
 }
 
-
 /* =========================
    PDF
 ========================= */
 
-function downloadPDF(){
+/* =========================
+   DESCARGAR PDF
+========================= */
 
-    const {jsPDF}=window.jspdf;
+function downloadPDF() {
 
-    let history=getHistory();
+    const { jsPDF } = window.jspdf;
+    let doc = new jsPDF();
 
-    if(history.length===0){
+    let history = getHistory();
 
-        error("No hay ventas","Primero registra una venta.");
-
+    if (history.length === 0) {
+        alert("No hay ventas");
         return;
     }
 
-    // Tu código PDF permanece exactamente igual...
+    let foodRows = [];
+    let coffeeRows = [];
 
-    success("PDF generado","El reporte se descargó correctamente.");
+    let foodTotal = 0;
+    let coffeeTotal = 0;
 
+    history.forEach(item => {
+
+        let row = [
+            item.name,
+            item.qty,
+            "C$ " + Number(item.total).toFixed(2),
+            item.date
+        ];
+
+        if (item.type === "Comidas y Frescos") {
+            foodRows.push(row);
+            foodTotal += Number(item.total);
+        } else {
+            coffeeRows.push(row);
+            coffeeTotal += Number(item.total);
+        }
+    });
+
+    /* =========================
+       TÍTULO
+    ========================= */
+
+    doc.setFontSize(24);
+    doc.text("Reporte de Ventas", 14, 20);
+
+    doc.setFontSize(12);
+    doc.text("Sistema Profesional", 14, 30);
+
+    /* =========================
+       TABLA COMIDAS
+    ========================= */
+
+    doc.setFontSize(16);
+    doc.text("Comidas y Frescos", 14, 45);
+
+    doc.autoTable({
+        startY: 50,
+        head: [["Producto", "Cantidad", "Total", "Fecha"]],
+        body: foodRows,
+        theme: "grid",
+        headStyles: { fillColor: [255, 91, 0] },
+        styles: { fontSize: 10, cellPadding: 4 }
+    });
+
+    let finalY = doc.lastAutoTable.finalY + 10;
+
+    doc.setFontSize(13);
+    doc.text("Total Comidas: C$ " + foodTotal.toFixed(2), 14, finalY);
+
+    /* =========================
+       TABLA CAFÉ
+    ========================= */
+
+    finalY += 20;
+
+    doc.setFontSize(16);
+    doc.text("Pan y Café", 14, finalY);
+
+    doc.autoTable({
+        startY: finalY + 5,
+        head: [["Producto", "Cantidad", "Total", "Fecha"]],
+        body: coffeeRows,
+        theme: "grid",
+        headStyles: { fillColor: [98, 0, 219] },
+        styles: { fontSize: 10, cellPadding: 4 }
+    });
+
+    let finalCoffeeY = doc.lastAutoTable.finalY + 12;
+
+    doc.setFontSize(14);
+    doc.text("Total Café: C$ " + coffeeTotal.toFixed(2), 14, finalCoffeeY);
+
+    /* =========================
+       TOTAL GENERAL
+    ========================= */
+
+    finalCoffeeY += 18;
+
+    doc.setFontSize(18);
+    doc.text(
+        "TOTAL GENERAL: C$ " + (foodTotal + coffeeTotal).toFixed(2),
+        14,
+        finalCoffeeY
+    );
+
+    /* =========================
+       DESCARGAR
+    ========================= */
+
+    doc.save("reporte_ventas.pdf");
 }
 
 
 /* =========================
-   EXCEL
+   DESCARGAR EXCEL
 ========================= */
 
-function downloadExcel(){
+function downloadExcel() {
 
-    let history=getHistory();
+    let history = getHistory();
 
-    if(history.length===0){
-
-        error("No hay ventas","Primero registra una venta.");
-
+    if (history.length === 0) {
+        alert("No hay ventas");
         return;
     }
 
-    // Tu código Excel permanece igual...
+    let foodData = [];
+    let coffeeData = [];
 
-    success("Excel generado","El archivo fue descargado.");
+    history.forEach(item => {
 
+        let row = {
+            Producto: item.name,
+            Cantidad: item.qty,
+            Total: item.total,
+            Fecha: item.date
+        };
+
+        if (item.type === "Comidas y Frescos") {
+            foodData.push(row);
+        } else {
+            coffeeData.push(row);
+        }
+    });
+
+    let workbook = XLSX.utils.book_new();
+
+    let foodSheet = XLSX.utils.json_to_sheet(foodData);
+    let coffeeSheet = XLSX.utils.json_to_sheet(coffeeData);
+
+    XLSX.utils.book_append_sheet(workbook, foodSheet, "Comidas");
+    XLSX.utils.book_append_sheet(workbook, coffeeSheet, "Cafe");
+
+    XLSX.writeFile(workbook, "reporte_ventas.xlsx");
 }
 
 
 /* =========================
-   STORAGE
+   ACTUALIZAR STORAGE
 ========================= */
 
-window.addEventListener("storage",renderHistory);
-
+window.addEventListener("storage", renderHistory);
 
 /* =========================
    INICIO
